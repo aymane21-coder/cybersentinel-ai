@@ -1,4 +1,4 @@
-# CyberSentinel AI — Prototype Local Multi-Agents (Master 2 Cybersécurité)
+# CyberSentinel AI — Prototype Local Multi-Agents 
 
 Prototype local d'audit de cybersécurité défensive à architecture multi-agents, **100 % local et gratuit** (Python standard + SQLite + intégration native **Ollama**).
 

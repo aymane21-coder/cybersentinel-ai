@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+data/*.db
+video_build/audio/
+video_build/clips/
+video_build/frames/
+video_build/concat.txt
+demo_video_build/audio/
+demo_video_build/clips/
+demo_video_build/frames/
+demo_video_build/concat.txt
+.DS_Store
+Thumbs.db

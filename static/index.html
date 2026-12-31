@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CyberSentinel AI — Workspace Multi-Agents Local</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="toggleSidebarBtn" class="icon-btn" title="Réduire / Ouvrir la barre latérale">☰</button>
+        <div class="brand">
+          <span class="brand-dot"></span>
+          <span class="brand-name">CyberSentinel AI</span>
+          <span class="brand-tag">Master 2 · Local Multi-Agent</span>
+        </div>
+      </div>
+
+      <div class="mode-switcher" role="tablist" aria-label="Modes d'exécution">
+        <button class="mode-btn" data-mode="plan">Plan</button>
+        <button class="mode-btn active" data-mode="red">Audit</button>
+        <button class="mode-btn" data-mode="blue">Blue</button>
+      </div>
+
+      <div class="topbar-right">
+        <a href="/presentation.html" class="btn-mini" title="Ouvrir la présentation vidéo 16:9">▶ Vidéo</a>
+        <div id="ollamaBadge" class="status-pill offline" title="Statut du serveur Ollama local">
+          <span class="dot"></span>
+          <span id="ollamaBadgeText">Ollama : Vérification...</span>
+        </div>
+        <select id="modelSelect" class="model-select" title="Modèle Ollama local">
+          <option value="">Mode Démo (Hors-ligne)</option>
+        </select>
+        <button id="refreshOllamaBtn" class="btn-ghost" title="Rafraîchir Ollama">↻</button>
+      </div>
+    </header>
+
+    <!-- 3-Column Workspace Body -->
+    <div class="workspace-grid" id="workspaceGrid">
+      <!-- Column 1: Left Navigation Sidebar -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-section">
+          <div class="sidebar-label">Navigation</div>
+          <button class="nav-item active" data-wb="summary">
+            <span>Vue d'ensemble</span>
+            <span class="pill-count" id="navFindingsCount">6</span>
+          </button>
+          <button class="nav-item" data-wb="opplan">
+            <span>Graphe OPPLAN</span>
+            <span class="pill-mini">4</span>
+          </button>
+          <button class="nav-item" data-wb="specialists">
+            <span>Spécialistes IA</span>
+            <span class="pill-mini">4</span>
+          </button>
+          <button class="nav-item" data-wb="terminal">
+            <span>Sandbox Terminal</span>
+          </button>
+          <button class="nav-item" data-wb="reports">
+            <span>Rapports</span>
+          </button>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="sidebar-label">Engagement actif</div>
+          <div class="engagement-card">
+            <div class="eng-title" id="engName">Audit Labo Master 2</div>
+            <div class="eng-target" id="engTarget">https://lab-portal.local.example</div>
+            <div class="eng-meta">Exclu : <span id="engExcluded">admin.local.example</span></div>
+          </div>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="privacy-box">
+            <strong>100 % Local · 0 € API</strong>
+            <span>Inférence Ollama + SQLite local</span>
+          </div>
+          <button id="resetDemoBtn" class="btn-ghost full-width">Réinitialiser le labo</button>
+        </div>
+      </aside>
+
+      <!-- Column 2: Center Main Pane (Plan / Audit / Blue) -->
+      <main class="center-pane">
+        <!-- Mode Banner -->
+        <div class="pane-header">
+          <div>
+            <h1 id="paneTitle">Audit Multi-Agents Autonome</h1>
+            <p id="paneSubtitle">Exécution orchestrée dans un laboratoire autorisé avec porte anti-faux-positifs.</p>
+          </div>
+          <div class="pane-actions" id="auditActions">
+            <button id="replayBtn" class="btn-secondary">Rejouer la démo</button>
+            <button id="runAuditBtn" class="btn-primary">Lancer l'audit IA</button>
+          </div>
+        </div>
+
+        <!-- PLAN MODE VIEW -->
+        <section id="view-plan" class="mode-view hidden">
+          <div class="chat-feed" id="planFeed"></div>
+          <div class="quick-choices">
+            <div class="quick-title">Axe prioritaire rapide (met à jour le plan) :</div>
+            <div class="chip-row">
+              <button class="chip-btn" data-plan-choice="API de transactions & contrôle d'accès objet">API & contrôle d'accès</button>
+              <button class="chip-btn" data-plan-choice="Authentification, sessions et rate-limiting">Auth & sessions</button>
+              <button class="chip-btn" data-plan-choice="Durcissement HTTP, CORS et en-têtes CSP/HSTS">Durcissement HTTP/CORS</button>
+            </div>
+          </div>
+          <form id="planForm" class="composer">
+            <input id="planInput" type="text" placeholder="Préciser le périmètre ou une priorité à l'agent Plan (Ollama local)..." autocomplete="off" />
+            <button type="submit" class="btn-primary">Envoyer</button>
+          </form>
+        </section>
+
+        <!-- AUDIT (RED) MODE VIEW -->
+        <section id="view-red" class="mode-view">
+          <div class="target-bar">
+            <label for="targetInput">Cible laboratoire autorisée :</label>
+            <input id="targetInput" type="text" value="https://lab-portal.local.example" />
+            <span class="scope-badge">RoE Actif</span>
+          </div>
+          <div class="timeline-feed" id="timelineFeed"></div>
+          <div class="notice-footer">
+            <span>Simulation / Audit strictement limité au laboratoire autorisé. Les résultats simulés sont clairement distingués de l'inférence Ollama live.</span>
+          </div>
+        </section>
+
+        <!-- BLUE MODE VIEW -->
+        <section id="view-blue" class="mode-view hidden">
+          <div class="chat-feed" id="blueFeed"></div>
+          <div class="quick-choices">
+            <div class="quick-title">Suggestions défensives (Blue Cell) :</div>
+            <div class="chip-row">
+              <button class="chip-btn" data-blue-prompt="Génère une règle SIEM/Sigma pour détecter les tentatives répétées sur /api/auth/login et les accès anormaux sur /api/invoices/{id}.">Règles SIEM / Sigma</button>
+              <button class="chip-btn" data-blue-prompt="Propose une configuration Nginx sécurisée avec CSP, HSTS, X-Frame-Options et server_tokens off.">Durcissement Nginx</button>
+              <button class="chip-btn" data-blue-prompt="Explique comment corriger le contrôle d'accès objet (BOLA/IDOR) côté backend.">Correctif BOLA / IDOR</button>
+            </div>
+          </div>
+          <form id="blueForm" class="composer">
+            <input id="blueInput" type="text" placeholder="Interroger l'analyste Blue Cell (détection, durcissement, remédiation)..." autocomplete="off" />
+            <button type="submit" class="btn-primary">Analyser</button>
+          </form>
+        </section>
+      </main>
+
+      <!-- Column 3: Right Multi-Tab Workbench -->
+      <section class="workbench">
+        <div class="wb-tabs" role="tablist">
+          <button class="wb-tab active" data-wb="summary">Summary</button>
+          <button class="wb-tab" data-wb="opplan">OPPLAN</button>
+          <button class="wb-tab" data-wb="specialists">Specialists</button>
+          <button class="wb-tab" data-wb="terminal">Desktop</button>
+          <button class="wb-tab" data-wb="reports">Reports</button>
+          <button class="wb-tab" data-wb="docs">Docs RoE</button>
+        </div>
+
+        <div class="wb-body">
+          <!-- TAB: SUMMARY -->
+          <div id="wb-summary" class="wb-panel">
+            <div class="wb-card clickable" data-jump="terminal">
+              <div class="wb-card-head">
+                <span>CyberSentinel Sandbox Terminal</span>
+                <span class="link-hint">Ouvrir →</span>
+              </div>
+              <pre class="mini-terminal" id="miniTerminal"></pre>
+            </div>
+
+            <div class="wb-row-2">
+              <div class="wb-card clickable" data-jump="opplan">
+                <div class="wb-card-head">
+                  <span>OPPLAN</span>
+                  <span class="status-green">4/4 terminés</span>
+                </div>
+                <p class="muted-sm">Recon → Audit Config → Access Review → Verifier</p>
+              </div>
+              <div class="wb-card clickable" data-jump="specialists">
+                <div class="wb-card-head">
+                  <span>Specialists · 4</span>
+                  <span class="status-green" id="summarySpecStatus">4 prêts</span>
+                </div>
+                <div class="avatar-dots">
+                  <span class="agent-pill">R</span>
+                  <span class="agent-pill">C</span>
+                  <span class="agent-pill">A</span>
+                  <span class="agent-pill">V</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="wb-card">
+              <div class="wb-card-head">
+                <span>Constats vérifiés (<span id="summaryFindingsCount">6</span>)</span>
+                <div class="btn-group-sm">
+                  <a href="/api/report/executive" class="btn-mini">Exec .md</a>
+                  <a href="/api/report/technical" class="btn-mini">Tech .md</a>
+                </div>
+              </div>
+              <div class="findings-list" id="summaryFindingsList"></div>
+            </div>
+          </div>
+
+          <!-- TAB: OPPLAN GRAPH -->
+          <div id="wb-opplan" class="wb-panel hidden">
+            <div class="panel-intro">
+              <strong>Graphe de dépendances OPPLAN</strong>
+              <span>Clique sur une phase pour inspecter ses objectifs, références OWASP/MITRE et critères d'acceptation.</span>
+            </div>
+            <div class="opplan-graph" id="opplanGraph"></div>
+            <div class="opplan-detail" id="opplanDetail"></div>
+          </div>
+
+          <!-- TAB: SPECIALISTS -->
+          <div id="wb-specialists" class="wb-panel hidden">
+            <div class="panel-intro">
+              <strong>Équipe d'agents spécialisés</strong>
+              <span>Clique sur un spécialiste pour inspecter son transcript d'exécution étape par étape.</span>
+            </div>
+            <div class="specialists-grid" id="specialistsGrid"></div>
+            <div class="transcript-box" id="specialistTranscript"></div>
+          </div>
+
+          <!-- TAB: DESKTOP / TERMINAL -->
+          <div id="wb-terminal" class="wb-panel hidden">
+            <div class="terminal-window">
+              <div class="terminal-chrome">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+                <span class="terminal-title">sandbox@cybersentinel-local — /workspace/audit</span>
+              </div>
+              <pre class="terminal-output" id="fullTerminal"></pre>
+            </div>
+          </div>
+
+          <!-- TAB: REPORTS -->
+          <div id="wb-reports" class="wb-panel hidden">
+            <div class="report-toolbar">
+              <div class="btn-group-sm">
+                <button class="btn-mini active" id="btnExecReport">Executive Summary</button>
+                <button class="btn-mini" id="btnTechReport">Technical Report</button>
+              </div>
+              <div class="btn-group-sm">
+                <button class="btn-mini" id="copyReportBtn">Copier</button>
+                <a id="downloadReportLink" href="/api/report/executive" class="btn-mini">Télécharger .md</a>
+                <button class="btn-mini" id="printReportBtn">Imprimer / PDF</button>
+              </div>
+            </div>
+            <pre class="report-viewer" id="reportViewer"></pre>
+          </div>
+
+          <!-- TAB: PLANNING DOCS (RoE, CONOPS, Deconfliction) -->
+          <div id="wb-docs" class="wb-panel hidden">
+            <div class="panel-intro">
+              <strong>Documents de gouvernance (Plan Mode)</strong>
+              <span>Rules of Engagement, Concept of Operations et Deconfliction Plan.</span>
+            </div>
+            <div class="docs-tabs" id="docsSelector"></div>
+            <pre class="report-viewer" id="docViewer"></pre>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Finding Detail Modal -->
+  <div id="findingModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span id="modalFindingId" class="sev-pill">FIND-001</span>
+        <button id="closeModalBtn" class="icon-btn">✕</button>
+      </div>
+      <h2 id="modalFindingTitle"></h2>
+      <div class="modal-meta" id="modalFindingMeta"></div>
+      <div class="modal-section">
+        <h4>Analyse</h4>
+        <p id="modalFindingDesc"></p>
+      </div>
+      <div class="modal-section">
+        <h4>Remédiation recommandée</h4>
+        <p id="modalFindingRem"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

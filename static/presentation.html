@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CyberSentinel AI — Vidéo de Présentation (Red Team Multi-Agents)</title>
+  <style>
+    :root {
+      --bg: #080a0f;
+      --panel: #11151e;
+      --border: #232a38;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --cyan: #38bdf8;
+      --green: #22c55e;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, "Segoe UI", system-ui, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 16px;
+    }
+    .top-bar {
+      width: 100%;
+      max-width: 1120px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .top-bar a {
+      color: var(--cyan);
+      text-decoration: none;
+      font-size: 13px;
+    }
+    .stage-wrap {
+      width: 100%;
+      max-width: 1120px;
+      aspect-ratio: 16 / 9;
+      background: #06080c;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+      position: relative;
+    }
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .controls {
+      width: 100%;
+      max-width: 1120px;
+      margin-top: 12px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .ctrl-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    button {
+      background: #1b2230;
+      border: 1px solid #303b52;
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    button:hover { background: #263147; }
+    button.primary { background: #0284c7; border-color: #0284c7; }
+    button.primary:hover { background: #0369a1; }
+    button.record { background: #b91c1c; border-color: #dc2626; }
+    button.record:hover { background: #991b1b; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: #1e2533;
+      border-radius: 999px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--cyan), var(--green));
+      transition: width 0.2s linear;
+    }
+    .meta {
+      font-size: 12px;
+      color: var(--muted);
+      font-family: ui-monospace, Consolas, monospace;
+    }
+    .script-box {
+      width: 100%;
+      max-width: 1120px;
+      margin-top: 12px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .script-box h3 {
+      margin: 0 0 6px;
+      font-size: 13px;
+      color: var(--cyan);
+    }
+    .script-box p {
+      margin: 0;
+      font-size: 13px;
+      color: #cbd5e1;
+      line-height: 1.55;
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <div>
+      <strong>CyberSentinel AI</strong>
+      <span class="meta"> · Présentation Vidéo Red Team Multi-Agents (16:9 HD)</span>
+    </div>
+    <a href="/">← Retour au Workspace CyberSentinel AI</a>
+  </div>
+
+  <div class="stage-wrap">
+    <canvas id="videoCanvas" width="1280" height="720"></canvas>
+  </div>
+
+  <div class="controls">
+    <div class="progress-track" id="progressTrack" title="Cliquer pour naviguer">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="ctrl-row">
+      <div class="btn-group">
+        <button id="playBtn" class="primary">▶ Lecture</button>
+        <button id="pauseBtn">⏸ Pause</button>
+        <button id="prevBtn">⏮ Précédent</button>
+        <button id="nextBtn">⏭ Suivant</button>
+        <label style="font-size:12px;color:#cbd5e1;display:flex;align-items:center;gap:5px;margin-left:6px;">
+          <input type="checkbox" id="voiceToggle" checked /> Voix française (TTS)
+        </label>
+      </div>
+      <div class="btn-group">
+        <span class="meta" id="slideCounter">Slide 01 / 12 · 00:00</span>
+        <button id="recordBtn" class="record">⏺ Exporter la vidéo (.webm)</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="script-box">
+    <h3>Narration de la slide actuelle (script de soutenance)</h3>
+    <p id="scriptText"></p>
+  </div>
+
+  <script>
+    const SLIDES = [
+      {
+        tag: "CYBERSENTINEL AI · MASTER 2 CYBERSÉCURITÉ",
+        badge: "RED TEAM AUTONOME · 100 % LOCAL",
+        title: "CyberSentinel AI",
+        subtitle: "Framework Multi-Agents de Cybersécurité Offensive & Red Team Autonome",
+        cards: [
+          { title: "Autonomie Agentique", body: "Raisonnement, planification OPPLAN et corrélation multi-étapes au lieu d'un simple scanner." },
+          { title: "Périmètre Contrôlé", body: "Exécution en sandbox Docker isolée, encadrée par des Rules of Engagement strictes." },
+          { title: "100 % Local & Souverain", body: "Inférence sur site via Ollama et Qwen : zéro fuite de données, 0 € de coût API." }
+        ],
+        footerNote: "Architecture offensive éthique conçue pour les tests d'intrusion autorisés et laboratoires isolés.",
+        durationSec: 12,
+        narration: "Bonjour. Je vous présente CyberSentinel AI, un nouveau projet de framework multi-agents dédié à la cybersécurité offensive et au Red Team autonome, entièrement exécuté en local."
+      },
+      {
+        tag: "PROBLÉMATIQUE · LIMITES DES OUTILS CLASSIQUES",
+        badge: "POURQUOI L'IA AGENTIQUE ?",
+        title: "Dépasser les scanners de vulnérabilités",
+        subtitle: "Les attaquants enchaînent plusieurs faiblesses ; un scanner isolé ne voit que des signaux séparés.",
+        cards: [
+          { title: "Scanners traditionnels", body: "Génèrent beaucoup de faux positifs, manquent de contexte métier et ne savent pas chaîner des preuves." },
+          { title: "Approche Multi-Agents", body: "Des agents spécialisés raisonnent, adaptent leur stratégie et vérifient chaque constat avant rapport." },
+          { title: "Enjeu stratégique", body: "Permettre aux équipes Red Team, aux entreprises et à l'A N C d'évaluer leurs défenses en continu." }
+        ],
+        footerNote: "Objectif : tester la résilience réelle des systèmes avant qu'une faille ne soit exploitée.",
+        durationSec: 13,
+        narration: "Contrairement à un scanner classique qui produit de longues listes avec des faux positifs, CyberSentinel AI s'appuie sur des agents capables de raisonner, de planifier une mission Red Team et de valider chaque preuve."
+      },
+      {
+        tag: "GOUVERNANCE · PLAN MODE",
+        badge: "CADRAGE AVANT TOUTE ACTION",
+        title: "Rules of Engagement & Gouvernance",
+        subtitle: "Aucune opération offensive ne démarre sans périmètre explicite ni garde-fous techniques.",
+        cards: [
+          { title: "Rules of Engagement (RoE)", body: "Définit les cibles autorisées, les exclusions strictes, les plages horaires et le niveau OPSEC." },
+          { title: "CONOPS & Deconfliction", body: "Formalise les objectifs de la mission et la coordination avec la Blue Team." },
+          { title: "Passerelle Sandbox", body: "Isolation réseau et filtrage des sorties pour garantir le respect strict du périmètre autorisé." }
+        ],
+        footerNote: "Le mode Plan génère et verrouille les documents de gouvernance avant le lancement Red.",
+        durationSec: 13,
+        narration: "Avant toute action, le mode Plan cadre strictement la mission : règles d'engagement, concept d'opérations, plan de déconfliction avec la Blue Team et isolation en sandbox."
+      },
+      {
+        tag: "ARCHITECTURE TECHNIQUE",
+        badge: "MODULAIRE · CONTENEURISÉE · LOCALE",
+        title: "Une architecture Red Team complète",
+        subtitle: "Orchestration Python, graphe de connaissances, sandbox isolée et inférence LLM locale.",
+        cards: [
+          { title: "Orchestrateur LangGraph", body: "Pilote l'état global de la mission, la mémoire partagée et la délégation aux spécialistes." },
+          { title: "Routeur LLM & Ollama", body: "Compatible modèles locaux (Qwen via Ollama) ou hybride, avec support du Tool Calling." },
+          { title: "Sandbox & Stockage", body: "Conteneurs Docker isolés pour l'exécution, graphe d'attaque OPPLAN et persistance SQLite." }
+        ],
+        footerNote: "Architecture prête pour le protocole MCP afin de piloter la plateforme depuis un poste opérateur.",
+        durationSec: 14,
+        narration: "Sur le plan technique, CyberSentinel AI repose sur un orchestrateur Python et LangGraph, des conteneurs Docker isolés, une base de persistance locale et une connexion directe à Ollama pour exécuter des modèles comme Qwen."
+      },
+      {
+        tag: "WORKFLOW OPÉRATIONNEL",
+        badge: "PLAN · RED · BLUE",
+        title: "Trois modes complémentaires dans un seul workspace",
+        subtitle: "De la préparation stratégique à l'évaluation offensive puis au durcissement défensif.",
+        cards: [
+          { title: "Mode Plan", body: "Cadrage interactif du périmètre, priorités d'évaluation et validation des Rules of Engagement." },
+          { title: "Mode Red (Offensif)", body: "Exécution autonome des agents spécialisés sur la cible de laboratoire avec suivi temps réel." },
+          { title: "Mode Blue (Défensif)", body: "Traduction immédiate des constats en règles SIEM, Sigma, WAF et plan de remédiation." }
+        ],
+        footerNote: "Boucle Purple Team complète : chaque faiblesse prouvée renforce directement la détection.",
+        durationSec: 13,
+        narration: "L'interface unifie trois modes : Plan pour la gouvernance, Red pour l'évaluation offensive orchestrée en laboratoire autorisé, et Blue pour générer les règles de détection et de durcissement."
+      },
+      {
+        tag: "PLANIFICATION D'ATTAQUE · OPPLAN",
+        badge: "GRAPHE DE DÉPENDANCES · MITRE ATT&CK",
+        title: "Le graphe OPPLAN multi-phases",
+        subtitle: "La mission est découpée en objectifs ordonnés, traçables et alignés sur MITRE ATT&CK.",
+        cards: [
+          { title: "01 · Reconnaissance", body: "Cartographie de la surface exposée, empreinte applicative, TLS et inventaire des API." },
+          { title: "02 · Accès Initial & Config", body: "Évaluation ciblée des surfaces publiques, authentification et faiblesses critiques." },
+          { title: "03 · Post-Exploitation & Impact", body: "Mesure bornée du rayon d'impact et isolation multi-locataires sans action destructive." },
+          { title: "04 · Vérification & Rapport", body: "Validation rigoureuse de chaque preuve et restitution managériale et technique." }
+        ],
+        footerNote: "Chaque nœud OPPLAN inclut ses critères d'acceptation, son niveau OPSEC et ses limites.",
+        durationSec: 15,
+        narration: "Le cœur de la stratégie repose sur le graphe OPPLAN : quatre phases dépendantes allant de la reconnaissance jusqu'à l'évaluation d'impact et la vérification finale, alignées sur le référentiel MITRE ATT&CK."
+      },
+      {
+        tag: "ARCHITECTURE MULTI-AGENTS",
+        badge: "COLLABORATION DE SPÉCIALISTES",
+        title: "Une équipe d'agents offensifs spécialisés",
+        subtitle: "Chaque spécialiste possède un rôle précis, ses outils isolés et son propre transcript.",
+        cards: [
+          { title: "Agent Recon", body: "Construit le modèle de cible structuré et identifie les points d'entrée prioritaires." },
+          { title: "Agent Exploit / Audit", body: "Évalue les vulnérabilités identifiées dans le périmètre strict du laboratoire." },
+          { title: "Agent Post-Exploit", body: "Évalue l'escalade potentielle et l'isolation des privilèges tout en bornant l'impact." },
+          { title: "Agent Verifier", body: "Rejoue les constats indépendamment pour garantir zéro faux positif." }
+        ],
+        footerNote: "Extensible vers des spécialistes Active Directory, Cloud, Reverse Engineering et Blue Cell.",
+        durationSec: 14,
+        narration: "Au lieu d'un modèle unique surchargé, l'orchestrateur délègue à des spécialistes dédiés : Recon, Exploit, Post-Exploit et Verifier, chacun conservant un journal complet et auditable."
+      },
+      {
+        tag: "FIABILITÉ · ZERO-FALSE-POSITIVE GATE",
+        badge: "CONTRÔLES NÉGATIFS OBLIGATOIRES",
+        title: "La porte de vérification anti-faux-positifs",
+        subtitle: "Aucun constat n'entre dans le rapport final sans preuve reproductible et contrôle négatif.",
+        cards: [
+          { title: "Preuve reproductible", body: "Chaque vulnérabilité est documentée avec sa commande, son contexte et son statut HTTP." },
+          { title: "Contrôle négatif", body: "L'agent Verifier compare systématiquement avec un cas témoin non autorisé ou inexistant." },
+          { title: "Gain pour les experts", body: "Les équipes de sécurité se concentrent sur de vrais risques confirmés, pas sur du bruit." }
+        ],
+        footerNote: "Inspiration directe des meilleures pratiques d'évaluation Red Team autonome.",
+        durationSec: 13,
+        narration: "Point clé du projet : la porte anti-faux-positifs. L'agent Verifier applique systématiquement des contrôles négatifs pour confirmer que chaque faille rapportée est réelle et reproductible."
+      },
+      {
+        tag: "SOUVERAINETÉ NUMÉRIQUE",
+        badge: "100 % LOCAL · OLLAMA + QWEN · 0 € API",
+        title: "Confidentialité totale des données d'audit",
+        subtitle: "Les vulnérabilités d'une organisation ne doivent jamais transiter par une API cloud externe.",
+        cards: [
+          { title: "Exécution sur site", body: "Ollama exécute le modèle localement sur le poste ou le serveur de l'organisation." },
+          { title: "Maîtrise budgétaire", body: "Zéro facturation par token, zéro abonnement externe obligatoire après installation." },
+          { title: "Mode Hybride / Démo", body: "Bascule fluide entre inférence Ollama live et mode démonstration hors-ligne." }
+        ],
+        footerNote: "Adapté aux contraintes de confidentialité des institutions, banques et opérateurs critiques.",
+        durationSec: 13,
+        narration: "La souveraineté est centrale : avec Ollama et Qwen en local, aucune donnée sensible d'audit ni aucune vulnérabilité ne quitte l'infrastructure de l'organisation, et le coût par requête tombe à zéro."
+      },
+      {
+        tag: "PROTOTYPE LOCAL FONCTIONNEL",
+        badge: "WORKSPACE 3 COLONNES · PYTHON + SQLITE",
+        title: "Interface Opérateur CyberSentinel AI",
+        subtitle: "Développé en local, sans dépendance cloud, prêt pour la démonstration en direct.",
+        cards: [
+          { title: "Navigation & Timeline", body: "Suivi chronologique rejouable en direct avec bouton de relance pour la soutenance." },
+          { title: "Workbench Multi-Onglets", body: "Summary, Graphe OPPLAN, Specialists, Terminal Sandbox, Rapports et Docs RoE." },
+          { title: "Connexion Ollama native", body: "Détection automatique des modèles locaux installés et sélection directe dans la barre haute." }
+        ],
+        footerNote: "Accessible localement sur http://127.0.0.1:8080 avec persistance SQLite intégrée.",
+        durationSec: 13,
+        narration: "Notre prototype local implémente une interface opérateur en trois colonnes : navigation à gauche, fil d'exécution au centre, et workbench multi-onglets à droite avec connexion native à Ollama."
+      },
+      {
+        tag: "RESTITUTION & IMPACT",
+        badge: "DU CONSTAT OFFENSIF À LA CORRECTION",
+        title: "Livrables exploitables et remédiation",
+        subtitle: "Chaque mission produit automatiquement deux niveaux de rapports exportables.",
+        cards: [
+          { title: "Executive Summary", body: "Synthèse claire du niveau de risque global, priorités métier et plan d'action rapide." },
+          { title: "Technical Report", body: "Méthodologie OPPLAN, preuves vérifiées, références OWASP/MITRE et correctifs précis." },
+          { title: "Appui Blue Team", body: "Génération de règles de détection SIEM et recommandations de durcissement immédiat." }
+        ],
+        footerNote: "Export Markdown (.md) et impression PDF en un clic depuis le workbench.",
+        durationSec: 12,
+        narration: "À la fin de chaque mission, CyberSentinel AI génère automatiquement un rapport exécutif pour les décideurs, un rapport technique détaillé exportable, et des recommandations défensives pour la Blue Team."
+      },
+      {
+        tag: "CONCLUSION · PERSPECTIVES",
+        badge: "CYBERSENTINEL AI · MASTER 2",
+        title: "Vers une cybersécurité offensive autonome et souveraine",
+        subtitle: "Allier la puissance des architectures multi-agents Red Team au contrôle humain local.",
+        cards: [
+          { title: "Acquis du prototype", body: "Workspace complet 3 colonnes, 4 agents spécialisés, SQLite et connexion Ollama opérationnelle." },
+          { title: "Prochaine étape", body: "Intégration sur laboratoire isolé conteneurisé avec cibles d'entraînement autorisées." },
+          { title: "Principe directeur", body: "Autonomie d'analyse, confidentialité locale et décision finale sous supervision humaine." }
+        ],
+        footerNote: "Merci pour votre attention — Place à la démonstration en direct du workspace.",
+        durationSec: 13,
+        narration: "En conclusion, CyberSentinel AI démontre qu'il est possible de concevoir une plateforme Red Team multi-agents moderne, souveraine et 100 % locale, tout en gardant l'humain maître des décisions critiques. Merci de votre attention."
+      }
+    ];
+
+    const canvas = document.getElementById("videoCanvas");
+    const ctx = canvas.getContext("2d");
+    const progressFill = document.getElementById("progressFill");
+    const progressTrack = document.getElementById("progressTrack");
+    const slideCounter = document.getElementById("slideCounter");
+    const scriptText = document.getElementById("scriptText");
+    const voiceToggle = document.getElementById("voiceToggle");
+    const recordBtn = document.getElementById("recordBtn");
+
+    let currentIdx = 0;
+    let isPlaying = false;
+    let slideStartTs = 0;
+    let rafId = null;
+    let recorder = null;
+    let recordedChunks = [];
+    let isRecording = false;
+
+    const totalDuration = SLIDES.reduce((acc, s) => acc + s.durationSec, 0);
+
+    function wrapText(context, text, x, y, maxWidth, lineHeight) {
+      const words = text.split(" ");
+      let line = "";
+      let curY = y;
+      for (let i = 0; i < words.length; i++) {
+        const test = line ? line + " " + words[i] : words[i];
+        if (context.measureText(test).width > maxWidth && line) {
+          context.fillText(line, x, curY);
+          line = words[i];
+          curY += lineHeight;
+        } else {
+          line = test;
+        }
+      }
+      if (line) context.fillText(line, x, curY);
+      return curY;
+    }
+
+    function roundRect(c, x, y, w, h, r) {
+      c.beginPath();
+      c.moveTo(x + r, y);
+      c.arcTo(x + w, y, x + w, y + h, r);
+      c.arcTo(x + w, y + h, x, y + h, r);
+      c.arcTo(x, y + h, x, y, r);
+      c.arcTo(x, y, x + w, y, r);
+      c.closePath();
+    }
+
+    function drawSlide(idx, localProgress) {
+      const s = SLIDES[idx];
+      const W = canvas.width;
+      const H = canvas.height;
+      const alpha = Math.min(1, localProgress * 4);
+
+      // Background gradient
+      const bg = ctx.createLinearGradient(0, 0, W, H);
+      bg.addColorStop(0, "#070b12");
+      bg.addColorStop(1, "#0d1624");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      // Subtle cyber grid
+      ctx.strokeStyle = "rgba(56, 189, 248, 0.05)";
+      ctx.lineWidth = 1;
+      for (let x = 0; x < W; x += 64) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+      }
+      for (let y = 0; y < H; y += 64) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+      }
+
+      // Top accent line
+      const topGrad = ctx.createLinearGradient(0, 0, W, 0);
+      topGrad.addColorStop(0, "#38bdf8");
+      topGrad.addColorStop(0.6, "#22c55e");
+      topGrad.addColorStop(1, "#ef4444");
+      ctx.fillStyle = topGrad;
+      ctx.fillRect(0, 0, W, 5);
+
+      ctx.save();
+      ctx.globalAlpha = alpha;
+
+      // Header tag & badge
+      ctx.fillStyle = "#38bdf8";
+      ctx.font = "700 16px Inter, Segoe UI, sans-serif";
+      ctx.fillText(s.tag, 64, 58);
+
+      ctx.font = "700 14px Consolas, monospace";
+      const badgeW = ctx.measureText(s.badge).width + 28;
+      roundRect(ctx, W - 64 - badgeW, 34, badgeW, 32, 16);
+      ctx.fillStyle = "rgba(56, 189, 248, 0.14)";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(56, 189, 248, 0.45)";
+      ctx.stroke();
+      ctx.fillStyle = "#bae6fd";
+      ctx.fillText(s.badge, W - 64 - badgeW + 14, 55);
+
+      // Main Title
+      ctx.fillStyle = "#f8fafc";
+      ctx.font = "800 44px Inter, Segoe UI, sans-serif";
+      ctx.fillText(s.title, 64, 130);
+
+      // Subtitle
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "400 22px Inter, Segoe UI, sans-serif";
+      wrapText(ctx, s.subtitle, 64, 172, W - 128, 30);
+
+      // Cards Grid
+      const count = s.cards.length;
+      const cols = count === 4 ? 2 : count;
+      const gap = 24;
+      const areaW = W - 128;
+      const cardW = (areaW - gap * (cols - 1)) / cols;
+      const cardH = count === 4 ? 145 : 235;
+      const startY = count === 4 ? 235 : 250;
+
+      s.cards.forEach((card, i) => {
+        const col = i % cols;
+        const row = Math.floor(i / cols);
+        const cx = 64 + col * (cardW + gap);
+        const cy = startY + row * (cardH + 20);
+
+        const cardAlpha = Math.max(0, Math.min(1, (localProgress * 5) - i * 0.28));
+        ctx.save();
+        ctx.globalAlpha = alpha * cardAlpha;
+
+        roundRect(ctx, cx, cy, cardW, cardH, 14);
+        ctx.fillStyle = "rgba(17, 24, 39, 0.88)";
+        ctx.fill();
+        ctx.strokeStyle = i === 0 ? "rgba(56, 189, 248, 0.55)" : "rgba(148, 163, 184, 0.22)";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        // Small status dot
+        ctx.fillStyle = i % 2 === 0 ? "#38bdf8" : "#22c55e";
+        ctx.beginPath();
+        ctx.arc(cx + 24, cy + 32, 5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#f1f5f9";
+        ctx.font = "700 21px Inter, Segoe UI, sans-serif";
+        ctx.fillText(card.title, cx + 40, cy + 39);
+
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = "400 17px Inter, Segoe UI, sans-serif";
+        wrapText(ctx, card.body, cx + 22, cy + 74, cardW - 44, 25);
+
+        ctx.restore();
+      });
+
+      // Footer Highlight Banner
+      roundRect(ctx, 64, 570, W - 128, 44, 10);
+      ctx.fillStyle = "rgba(34, 197, 94, 0.10)";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(34, 197, 94, 0.32)";
+      ctx.stroke();
+      ctx.fillStyle = "#86efac";
+      ctx.font = "600 16px Inter, Segoe UI, sans-serif";
+      ctx.fillText("▸ " + s.footerNote, 84, 598);
+
+      // Subtitle bar at bottom (synchronized captions)
+      ctx.fillStyle = "rgba(3, 7, 18, 0.92)";
+      ctx.fillRect(0, 632, W, 88);
+      ctx.strokeStyle = "#1e293b";
+      ctx.beginPath(); ctx.moveTo(0, 632); ctx.lineTo(W, 632); ctx.stroke();
+
+      ctx.fillStyle = "#f8fafc";
+      ctx.font = "500 19px Inter, Segoe UI, sans-serif";
+      wrapText(ctx, s.narration, 64, 666, W - 210, 26);
+
+      // Slide number
+      ctx.fillStyle = "#64748b";
+      ctx.font = "700 15px Consolas, monospace";
+      ctx.fillText(`${String(idx + 1).padStart(2, "0")} / ${SLIDES.length}`, W - 120, 682);
+
+      // Slide progress thin bar
+      ctx.fillStyle = "#38bdf8";
+      ctx.fillRect(0, H - 4, W * Math.min(1, localProgress), 4);
+
+      ctx.restore();
+    }
+
+    function speakSlide(idx) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      if (!voiceToggle.checked) return;
+      const utt = new SpeechSynthesisUtterance(SLIDES[idx].narration);
+      utt.lang = "fr-FR";
+      utt.rate = 1.02;
+      window.speechSynthesis.speak(utt);
+    }
+
+    function updateMeta(elapsedInSlide) {
+      const prior = SLIDES.slice(0, currentIdx).reduce((a, s) => a + s.durationSec, 0);
+      const totalElapsed = Math.min(totalDuration, prior + elapsedInSlide);
+      const pct = (totalElapsed / totalDuration) * 100;
+      progressFill.style.width = pct.toFixed(1) + "%";
+      const mm = String(Math.floor(totalElapsed / 60)).padStart(2, "0");
+      const ss = String(Math.floor(totalElapsed % 60)).padStart(2, "0");
+      slideCounter.textContent = `Slide ${String(currentIdx + 1).padStart(2, "0")} / ${SLIDES.length} · ${mm}:${ss}`;
+      scriptText.textContent = SLIDES[currentIdx].narration;
+    }
+
+    function tick(now) {
+      if (!isPlaying) return;
+      const elapsedSec = (now - slideStartTs) / 1000;
+      const dur = SLIDES[currentIdx].durationSec;
+      const prog = Math.min(1, elapsedSec / dur);
+      drawSlide(currentIdx, prog);
+      updateMeta(elapsedSec);
+
+      if (elapsedSec >= dur) {
+        if (currentIdx < SLIDES.length - 1) {
+          currentIdx++;
+          slideStartTs = performance.now();
+          speakSlide(currentIdx);
+        } else {
+          stopPlayback();
+          if (isRecording) stopRecording();
+          return;
+        }
+      }
+      rafId = requestAnimationFrame(tick);
+    }
+
+    function startPlayback(fromStart = false) {
+      if (fromStart) currentIdx = 0;
+      isPlaying = true;
+      slideStartTs = performance.now();
+      speakSlide(currentIdx);
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(tick);
+    }
+
+    function stopPlayback() {
+      isPlaying = false;
+      cancelAnimationFrame(rafId);
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    }
+
+    function jumpToSlide(idx) {
+      currentIdx = Math.max(0, Math.min(SLIDES.length - 1, idx));
+      drawSlide(currentIdx, 1);
+      updateMeta(0);
+      if (isPlaying) {
+        slideStartTs = performance.now();
+        speakSlide(currentIdx);
+      }
+    }
+
+    function startRecording() {
+      if (!canvas.captureStream || typeof MediaRecorder === "undefined") {
+        alert("Votre navigateur ne supporte pas l'export vidéo MediaRecorder. Utilisez Chrome ou Edge.");
+        return;
+      }
+      recordedChunks = [];
+      const stream = canvas.captureStream(30);
+      const mime = MediaRecorder.isTypeSupported("video/webm;codecs=vp9")
+        ? "video/webm;codecs=vp9"
+        : "video/webm";
+      recorder = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 4000000 });
+      recorder.ondataavailable = (e) => { if (e.data.size > 0) recordedChunks.push(e.data); };
+      recorder.onstop = () => {
+        const blob = new Blob(recordedChunks, { type: "video/webm" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "CyberSentinel_AI_Presentation_RedTeam.webm";
+        a.click();
+        URL.revokeObjectURL(url);
+        isRecording = false;
+        recordBtn.textContent = "⏺ Exporter la vidéo (.webm)";
+        recordBtn.disabled = false;
+      };
+      isRecording = true;
+      recordBtn.textContent = "⏹ Enregistrement en cours...";
+      recorder.start();
+      startPlayback(true);
+    }
+
+    function stopRecording() {
+      if (recorder && recorder.state !== "inactive") {
+        recorder.stop();
+      }
+    }
+
+    document.getElementById("playBtn").addEventListener("click", () => startPlayback(false));
+    document.getElementById("pauseBtn").addEventListener("click", stopPlayback);
+    document.getElementById("prevBtn").addEventListener("click", () => jumpToSlide(currentIdx - 1));
+    document.getElementById("nextBtn").addEventListener("click", () => jumpToSlide(currentIdx + 1));
+    recordBtn.addEventListener("click", () => {
+      if (isRecording) {
+        stopPlayback();
+        stopRecording();
+      } else {
+        startRecording();
+      }
+    });
+
+    progressTrack.addEventListener("click", (e) => {
+      const rect = progressTrack.getBoundingClientRect();
+      const ratio = (e.clientX - rect.left) / rect.width;
+      const targetSec = ratio * totalDuration;
+      let acc = 0;
+      for (let i = 0; i < SLIDES.length; i++) {
+        if (targetSec <= acc + SLIDES[i].durationSec) {
+          jumpToSlide(i);
+          break;
+        }
+        acc += SLIDES[i].durationSec;
+      }
+    });
+
+    // Initial render
+    drawSlide(0, 1);
+    updateMeta(0);
+  </script>
+</body>
+</html>

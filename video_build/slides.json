@@ -1,0 +1,298 @@
+[
+  {
+    "id": "01",
+    "tag": "CYBERSENTINEL AI · MASTER 2 CYBERSÉCURITÉ",
+    "badge": "RED TEAM AUTONOME · 100 % LOCAL",
+    "title": "CyberSentinel AI",
+    "subtitle": "Plateforme Multi-Agents de Cybersécurité Offensive & Red Team Autonome",
+    "cards": [
+      {
+        "title": "Autonomie Agentique",
+        "body": "Raisonnement stratégique, planification OPPLAN et corrélation multi-étapes au-delà d'un simple scanner."
+      },
+      {
+        "title": "Périmètre Contrôlé",
+        "body": "Exécution en sandbox Docker isolée, strictement encadrée par des Rules of Engagement (RoE)."
+      },
+      {
+        "title": "100 % Local & Souverain",
+        "body": "Inférence sur site via Ollama et Qwen : zéro fuite de données, 0 € de coût API par requête."
+      }
+    ],
+    "footer": "Architecture cyber-offensive éthique conçue pour les audits autorisés et laboratoires isolés.",
+    "caption": "CyberSentinel AI est un nouveau framework multi-agents de cybersécurité offensive et de Red Team autonome, conçu pour fonctionner 100 % en local.",
+    "tts": "Bonjour. Je vous présente CyberSentinel AI, un nouveau framework multi-agents de cybersécurité offensive et de Red Team autonome, conçu pour fonctionner cent pour cent en local."
+  },
+  {
+    "id": "02",
+    "tag": "PROBLÉMATIQUE · LIMITES DES OUTILS CLASSIQUES",
+    "badge": "POURQUOI L'IA AGENTIQUE ?",
+    "title": "Dépasser les scanners de vulnérabilités",
+    "subtitle": "Les attaquants enchaînent plusieurs faiblesses ; un scanner isolé ne voit que des signaux séparés.",
+    "cards": [
+      {
+        "title": "Scanners traditionnels",
+        "body": "Produisent beaucoup de faux positifs, manquent de contexte métier et ne savent pas chaîner des preuves."
+      },
+      {
+        "title": "Approche Multi-Agents",
+        "body": "Des agents spécialisés raisonnent, adaptent leur stratégie et valident chaque constat avant restitution."
+      },
+      {
+        "title": "Enjeu stratégique",
+        "body": "Permettre aux équipes Red Team, aux entreprises et à l'ANC d'évaluer leur résilience en continu."
+      }
+    ],
+    "footer": "Objectif : identifier et prouver les chaînes d'attaque critiques avant qu'un adversaire ne les exploite.",
+    "caption": "Contrairement à un scanner classique, CyberSentinel AI s'appuie sur des agents capables de raisonner, de planifier une mission Red Team et de valider chaque preuve.",
+    "tts": "Contrairement à un scanner classique qui génère beaucoup de faux positifs, CyberSentinel AI s'appuie sur des agents capables de raisonner, de planifier une mission Red Team et de valider chaque preuve avant le rapport."
+  },
+  {
+    "id": "03",
+    "tag": "GOUVERNANCE · PLAN MODE",
+    "badge": "CADRAGE AVANT TOUTE ACTION",
+    "title": "Rules of Engagement & Gouvernance",
+    "subtitle": "Aucune opération offensive ne démarre sans périmètre explicite ni garde-fous techniques.",
+    "cards": [
+      {
+        "title": "Rules of Engagement (RoE)",
+        "body": "Définit les cibles autorisées, les exclusions strictes, les fenêtres d'action et le niveau OPSEC."
+      },
+      {
+        "title": "CONOPS & Deconfliction",
+        "body": "Formalise les objectifs de la mission et la coordination avec la Blue Team."
+      },
+      {
+        "title": "Passerelle Sandbox",
+        "body": "Isolation réseau et filtrage des sorties pour garantir le respect absolu du périmètre autorisé."
+      }
+    ],
+    "footer": "Le mode Plan génère et verrouille les documents de gouvernance avant le lancement de la phase Red.",
+    "caption": "Avant toute action, le mode Plan cadre la mission : règles d'engagement, concept d'opérations, plan de déconfliction et isolation en sandbox.",
+    "tts": "Avant toute action, le mode Plan cadre strictement la mission : règles d'engagement, concept d'opérations, plan de déconfliction avec la Blue Team et isolation réseau en sandbox."
+  },
+  {
+    "id": "04",
+    "tag": "ARCHITECTURE TECHNIQUE",
+    "badge": "MODULAIRE · CONTENEURISÉE · LOCALE",
+    "title": "Une architecture Red Team complète",
+    "subtitle": "Orchestration Python, graphe de connaissances, sandbox isolée et inférence LLM locale.",
+    "cards": [
+      {
+        "title": "Orchestrateur LangGraph",
+        "body": "Pilote l'état global de la mission, la mémoire partagée et la délégation dynamique aux spécialistes."
+      },
+      {
+        "title": "Routeur LLM & Ollama",
+        "body": "Exécution locale avec Qwen via Ollama (ou mode hybride), avec prise en charge du Tool Calling."
+      },
+      {
+        "title": "Sandbox & Stockage",
+        "body": "Conteneurs Docker isolés pour l'exécution, graphe OPPLAN et persistance locale SQLite."
+      }
+    ],
+    "footer": "Architecture extensible compatible avec le protocole MCP pour piloter les missions depuis un poste opérateur.",
+    "caption": "CyberSentinel AI combine un orchestrateur Python LangGraph, des conteneurs Docker isolés, une persistance SQLite et une connexion directe à Ollama pour exécuter Qwen en local.",
+    "tts": "Sur le plan technique, CyberSentinel AI repose sur un orchestrateur Python et LangGraph, des conteneurs Docker isolés, une base SQLite locale et une connexion directe à Ollama pour exécuter des modèles comme Kwen."
+  },
+  {
+    "id": "05",
+    "tag": "WORKFLOW OPÉRATIONNEL",
+    "badge": "PLAN · RED · BLUE",
+    "title": "Trois modes complémentaires dans un workspace",
+    "subtitle": "De la préparation stratégique à l'évaluation offensive puis au durcissement défensif.",
+    "cards": [
+      {
+        "title": "Mode Plan",
+        "body": "Cadrage interactif du périmètre, priorités d'audit et validation des Rules of Engagement."
+      },
+      {
+        "title": "Mode Red (Offensif)",
+        "body": "Exécution autonome des agents spécialisés sur la cible de laboratoire avec suivi temps réel."
+      },
+      {
+        "title": "Mode Blue (Défensif)",
+        "body": "Traduction immédiate des constats en règles SIEM, Sigma, WAF et plan de remédiation."
+      }
+    ],
+    "footer": "Boucle Purple Team complète : chaque faiblesse prouvée renforce directement la détection défensive.",
+    "caption": "L'interface unifie trois modes : Plan pour la gouvernance, Red pour l'évaluation offensive en laboratoire autorisé, et Blue pour la détection et le durcissement.",
+    "tts": "L'interface unifie trois modes complémentaires : Plan pour la gouvernance, Red pour l'évaluation offensive orchestrée en laboratoire autorisé, et Blue pour générer les règles de détection et de durcissement."
+  },
+  {
+    "id": "06",
+    "tag": "PLANIFICATION D'ATTAQUE · OPPLAN",
+    "badge": "GRAPHE DE DÉPENDANCES · MITRE ATT&CK",
+    "title": "Le graphe OPPLAN multi-phases",
+    "subtitle": "La mission est découpée en objectifs ordonnés, traçables et alignés sur MITRE ATT&CK.",
+    "cards": [
+      {
+        "title": "01 · Reconnaissance",
+        "body": "Cartographie de la surface exposée, empreinte applicative, TLS et inventaire des API."
+      },
+      {
+        "title": "02 · Accès Initial & Config",
+        "body": "Évaluation ciblée des surfaces publiques, authentification et vulnérabilités critiques."
+      },
+      {
+        "title": "03 · Post-Exploitation & Impact",
+        "body": "Mesure bornée du rayon d'impact et contrôle de l'isolation sans action destructive."
+      },
+      {
+        "title": "04 · Vérification & Rapport",
+        "body": "Validation rigoureuse de chaque preuve et restitution managériale et technique."
+      }
+    ],
+    "footer": "Chaque nœud OPPLAN précise ses critères d'acceptation, son niveau OPSEC et ses limites.",
+    "caption": "Le graphe OPPLAN structure la mission en quatre phases dépendantes alignées sur MITRE ATT&CK : Reconnaissance, Accès Initial, Post-Exploitation et Vérification.",
+    "tts": "La stratégie repose sur le graphe OPPLAN : quatre phases dépendantes alignées sur MITRE ATT&CK, allant de la reconnaissance jusqu'à l'accès initial, la post-exploitation bornée et la vérification finale."
+  },
+  {
+    "id": "07",
+    "tag": "ARCHITECTURE MULTI-AGENTS",
+    "badge": "COLLABORATION DE SPÉCIALISTES",
+    "title": "Une équipe d'agents offensifs spécialisés",
+    "subtitle": "Chaque spécialiste possède un rôle précis, ses outils isolés et son propre transcript auditable.",
+    "cards": [
+      {
+        "title": "Agent Recon",
+        "body": "Construit le modèle de cible structuré et identifie les points d'entrée prioritaires."
+      },
+      {
+        "title": "Agent Exploit / Audit",
+        "body": "Évalue les vulnérabilités identifiées dans le périmètre strict du laboratoire autorisé."
+      },
+      {
+        "title": "Agent Post-Exploit",
+        "body": "Évalue l'escalade potentielle et l'isolation des privilèges tout en bornant l'impact."
+      },
+      {
+        "title": "Agent Verifier",
+        "body": "Rejoue indépendamment les constats pour garantir zéro faux positif dans le rapport."
+      }
+    ],
+    "footer": "Architecture extensible vers Active Directory, Cloud, Reverse Engineering et Blue Cell.",
+    "caption": "L'orchestrateur délègue à quatre spécialistes dédiés — Recon, Exploit, Post-Exploit et Verifier — chacun conservant un journal complet et auditable.",
+    "tts": "Au lieu d'un modèle unique surchargé, l'orchestrateur délègue à des spécialistes dédiés : Recon, Exploit, Post-Exploit et Verifier, chacun conservant un journal complet et auditable."
+  },
+  {
+    "id": "08",
+    "tag": "FIABILITÉ · ZERO-FALSE-POSITIVE GATE",
+    "badge": "CONTRÔLES NÉGATIFS OBLIGATOIRES",
+    "title": "La porte anti-faux-positifs",
+    "subtitle": "Aucun constat n'entre dans le rapport final sans preuve reproductible et contrôle négatif.",
+    "cards": [
+      {
+        "title": "Preuve reproductible",
+        "body": "Chaque vulnérabilité est documentée avec sa commande, son contexte et son code HTTP."
+      },
+      {
+        "title": "Contrôle négatif",
+        "body": "L'agent Verifier compare systématiquement avec un cas témoin non autorisé ou inexistant."
+      },
+      {
+        "title": "Gain pour les experts",
+        "body": "Les équipes SSI traitent de vrais risques confirmés au lieu de perdre du temps sur du bruit."
+      }
+    ],
+    "footer": "Garantit un niveau de fiabilité élevé adapté aux exigences d'un audit professionnel.",
+    "caption": "Point fort du projet : la porte anti-faux-positifs. L'agent Verifier applique des contrôles négatifs pour confirmer que chaque faille rapportée est réelle.",
+    "tts": "Point clé du projet : la porte anti-faux-positifs. L'agent Verifier applique systématiquement des contrôles négatifs pour confirmer que chaque vulnérabilité rapportée est bien réelle et reproductible."
+  },
+  {
+    "id": "09",
+    "tag": "SOUVERAINETÉ NUMÉRIQUE · DJIBOUTI & INSTITUTIONS",
+    "badge": "100 % LOCAL · OLLAMA + QWEN · 0 € API",
+    "title": "Confidentialité totale des données d'audit",
+    "subtitle": "Les vulnérabilités d'une organisation ne doivent jamais transiter par une API cloud externe.",
+    "cards": [
+      {
+        "title": "Exécution sur site",
+        "body": "Ollama exécute le modèle localement sur le serveur de l'organisation ou de l'ANC."
+      },
+      {
+        "title": "Maîtrise budgétaire",
+        "body": "Zéro facturation par token et aucun abonnement cloud obligatoire après déploiement."
+      },
+      {
+        "title": "Continuité Hors-Ligne",
+        "body": "Fonctionne même sur un réseau isolé sans accès Internet, avec bascule démo fluide."
+      }
+    ],
+    "footer": "Répond aux exigences de souveraineté des institutions, banques et opérateurs critiques.",
+    "caption": "Avec Ollama et Qwen en local, aucune donnée sensible d'audit ne quitte l'organisation, tout en supprimant totalement les coûts d'API.",
+    "tts": "La souveraineté est au cœur du projet : avec Ollama et Kwen en local, aucune donnée sensible ni aucune vulnérabilité ne quitte l'infrastructure de l'organisation, que ce soit pour l'A N C ou les entreprises djiboutiennes."
+  },
+  {
+    "id": "10",
+    "tag": "PROTOTYPE LOCAL FONCTIONNEL",
+    "badge": "WORKSPACE 3 COLONNES · PYTHON + SQLITE",
+    "title": "Interface Opérateur CyberSentinel AI",
+    "subtitle": "Développé en local, connecté à Ollama et prêt pour une démonstration en direct.",
+    "cards": [
+      {
+        "title": "Navigation & Timeline",
+        "body": "Suivi chronologique rejouable en direct avec bouton de relance dédié à la soutenance."
+      },
+      {
+        "title": "Workbench Multi-Onglets",
+        "body": "Summary, Graphe OPPLAN, Specialists, Terminal Sandbox, Rapports et Docs RoE."
+      },
+      {
+        "title": "Connexion Ollama native",
+        "body": "Détection automatique des modèles locaux installés et sélection directe en un clic."
+      }
+    ],
+    "footer": "Serveur local autonome sur http://127.0.0.1:8080 sans dépendance cloud externe.",
+    "caption": "Notre prototype local offre une interface opérateur en trois colonnes avec graphe OPPLAN, transcripts des agents, terminal sandbox et connexion directe à Ollama.",
+    "tts": "Notre prototype local implémente une interface opérateur en trois colonnes : navigation à gauche, fil d'exécution au centre, et workbench multi-onglets à droite avec connexion native à Ollama."
+  },
+  {
+    "id": "11",
+    "tag": "RESTITUTION & IMPACT",
+    "badge": "DU CONSTAT OFFENSIF À LA CORRECTION",
+    "title": "Livrables exploitables et remédiation",
+    "subtitle": "Chaque mission produit automatiquement des rapports clairs pour décideurs et ingénieurs.",
+    "cards": [
+      {
+        "title": "Executive Summary",
+        "body": "Synthèse du niveau de risque global, impact métier et priorités d'action immédiates."
+      },
+      {
+        "title": "Technical Report",
+        "body": "Méthodologie OPPLAN, preuves vérifiées, références OWASP et MITRE, et correctifs précis."
+      },
+      {
+        "title": "Appui Blue Team",
+        "body": "Génération de règles SIEM et Sigma ainsi que recommandations de durcissement."
+      }
+    ],
+    "footer": "Export Markdown (.md) et impression PDF disponibles en un clic depuis le workbench.",
+    "caption": "À l'issue de la mission, CyberSentinel AI génère un rapport exécutif, un rapport technique exportable et des règles de détection pour la Blue Team.",
+    "tts": "À la fin de chaque mission, CyberSentinel AI génère automatiquement un rapport exécutif pour les décideurs, un rapport technique exportable, ainsi que des règles défensives pour la Blue Team."
+  },
+  {
+    "id": "12",
+    "tag": "CONCLUSION · PERSPECTIVES",
+    "badge": "CYBERSENTINEL AI · MASTER 2",
+    "title": "Une cybersécurité offensive autonome et souveraine",
+    "subtitle": "Allier la puissance des architectures Red Team multi-agents au contrôle humain local.",
+    "cards": [
+      {
+        "title": "Acquis du prototype",
+        "body": "Workspace 3 colonnes fonctionnel, 4 agents spécialisés, SQLite et connexion Ollama active."
+      },
+      {
+        "title": "Prochaine étape",
+        "body": "Déploiement pilote en laboratoire Docker isolé sur cibles d'entraînement autorisées."
+      },
+      {
+        "title": "Principe directeur",
+        "body": "Autonomie d'analyse, confidentialité locale et validation humaine des décisions critiques."
+      }
+    ],
+    "footer": "Merci pour votre attention — Place à la démonstration en direct du prototype.",
+    "caption": "CyberSentinel AI allie puissance Red Team multi-agents, souveraineté 100 % locale et supervision humaine. Merci pour votre attention.",
+    "tts": "En conclusion, CyberSentinel AI démontre qu'il est possible de bâtir une plateforme Red Team multi-agents moderne, souveraine et cent pour cent locale, tout en gardant l'humain maître des décisions critiques. Merci pour votre attention."
+  }
+]
